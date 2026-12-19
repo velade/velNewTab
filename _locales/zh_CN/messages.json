@@ -1,0 +1,81 @@
+{
+    "extName": {
+        "message": "Vel New Tab - 超简洁的自定义桌布新标签页",
+        "description": "扩展的名称"
+    },
+    "extDes": {
+        "message": "这是一个超简洁的新标签页，没有任何东西，你可以将静态图片、Gif动图、甚至是视频作为背景，你依然可以利用响应式起动器快速的打开页面。",
+        "description": "扩展的描述"
+    },
+    "title": {
+        "message": "新标签页",
+        "description": "新分页/新标签页标题"
+    },
+    "settings": {
+        "message": "设置"
+    },
+    "gbars": {
+        "message": "调整"
+    },
+    "gswitchs": {
+        "message": "开关"
+    },
+    "ivURL": {
+        "message": "图片/视频"
+    },
+    "bgmoveStrength": {
+        "message": "背景响应强度"
+    },
+    "ivPlaceholder": {
+        "message": "输入网址或选择文件"
+    },
+    "bgmove": {
+        "message": "背景响应"
+    },
+    "videomute": {
+        "message": "视频静音"
+    },
+    "videovol": {
+        "message": "视频音量"
+    },
+    "response": {
+        "message": "响应区域"
+    },
+    "sync": {
+        "message": "启用同步"
+    },
+    "touch": {
+        "message": "触屏模式"
+    },
+    "wallpapers": {
+        "message": "壁纸"
+    },
+    "save": {
+        "message": "保存设置"
+    },
+    "refresh": {
+        "message": "刷新图标"
+    },
+    "uploadButton": {
+        "message": "上传图片/视频：大小不能超过300MB(使用链接方式播放视频没有大小限制)!否则可能上传失败！<strong>本地上传的文件不能同步，同步功能将强制关闭</strong>",
+        "description": "上传按钮的工具提示"
+    },
+    "bgmove_tip": {
+        "message": "背景会跟随滑鼠移动而产生视差移动效果"
+    },
+    "sync_tip": {
+        "message": "本选项本身不会参与同步，你需要在所有需要同步的设备上手动打开此开关，<strong>当使用文件模式时，此选项将无法开启。</strong>"
+    },
+    "selected_file": {
+        "message": "〔已选择文件〕"
+    },
+    "uploading_file": {
+        "message": "〔正在上传文件〕"
+    },
+    "uploaded_file": {
+        "message": "〔已上传的文件〕"
+    },
+    "upload_fail": {
+        "message": "〔上传失败，请检查文件大小〕"
+    }
+}

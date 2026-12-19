@@ -1,0 +1,81 @@
+{
+    "extName": {
+        "message": "Vel New Tab - 超簡潔的客制桌布新分頁",
+        "description": "擴展的名稱"
+    },
+    "extDes": {
+        "message": "這是一個超簡潔的新分頁，沒有任何東西，你可以將靜態圖片、Gif動圖、甚至是影片作為背景，你依然可以利用響應式起動器快速的打開頁面。",
+        "description": "擴展的描述"
+    },
+    "title": {
+        "message": "新分頁",
+        "description": "新分頁/新標籤頁標題"
+    },
+    "settings": {
+        "message": "設定"
+    },
+    "gbars": {
+        "message": "調整"
+    },
+    "gswitchs": {
+        "message": "開關"
+    },
+    "ivURL": {
+        "message": "圖片/影片"
+    },
+    "bgmoveStrength": {
+        "message": "背景響應強度"
+    },
+    "ivPlaceholder": {
+        "message": "輸入網址或選擇檔案"
+    },
+    "bgmove": {
+        "message": "背景響應"
+    },
+    "videomute": {
+        "message": "影片靜音"
+    },
+    "videovol": {
+        "message": "影片音量"
+    },
+    "sync": {
+        "message": "啟用同步"
+    },
+    "touch": {
+        "message": "触摸屏模式"
+    },
+    "wallpapers": {
+        "message": "牆紙"
+    },
+    "save": {
+        "message": "保存設定"
+    },
+    "refresh": {
+        "message": "刷新圖示"
+    },
+    "response": {
+        "message": "響應區域"
+    },
+    "uploadButton": {
+        "message": "上傳圖片/影片：尺寸不能超過300MB(使用鏈接方式播放影片沒有大小限制)!否則可能上傳失敗！<strong>本地上傳的檔案不能同步，同步功能將強制關閉</strong>",
+        "description": "上傳按鈕的工具提示"
+    },
+    "bgmove_tip": {
+        "message": "背景會跟隨滑鼠移動而產生視差移動效果"
+    },
+    "sync_tip": {
+        "message": "本選項本身不會參與同步，你需要在所有需要同步的設備上手動打開此開關，<strong>當使用檔案模式時，此選項將無法開啟。</strong>"
+    },
+    "selected_file": {
+        "message": "〔已選擇檔案〕"
+    },
+    "uploading_file": {
+        "message": "〔正在上傳檔案〕"
+    },
+    "uploaded_file": {
+        "message": "〔已上傳的檔案〕"
+    },
+    "upload_fail": {
+        "message": "〔上傳失敗，請檢查檔案尺寸〕"
+    }
+}

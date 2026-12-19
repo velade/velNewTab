@@ -1,0 +1,81 @@
+{
+    "extName": {
+        "message": "Vel New Tab-Ultra-concise custom wallpaper new tab page",
+        "description": "Expanded name"
+    },
+    "extDes": {
+        "message": "This is an ultra-concise new tab page. There is nothing. You can use static pictures, Gif animations, and even videos as the background. You can still use the responsive launcher to quickly open the page.",
+        "description": "Extended description"
+    },
+    "title": {
+        "message": "New Tab",
+        "description": "New Tab Title"
+    },
+    "settings": {
+        "message": "Settings"
+    },
+    "gbars": {
+        "message": "Adjustment"
+    },
+    "gswitchs": {
+        "message": "Switchs"
+    },
+    "ivURL": {
+        "message": "Image/Video"
+    },
+    "bgmoveStrength": {
+        "message": "BG Strength"
+    },
+    "ivPlaceholder": {
+        "message": "Enter URL or select file"
+    },
+    "bgmove": {
+        "message": "Background response"
+    },
+    "videomute": {
+        "message": "Video Mute"
+    },
+    "videovol": {
+        "message": "Video vol."
+    },
+    "response": {
+        "message": "Response"
+    },
+    "sync": {
+        "message": "Sync"
+    },
+    "touch": {
+        "message": "Touch Mode"
+    },
+    "wallpapers": {
+        "message": "Wallpapers"
+    },
+    "save": {
+        "message": "Save settings"
+    },
+    "refresh": {
+        "message": "Refresh icons"
+    },
+    "uploadButton": {
+        "message": "Upload images/videos: the size cannot more than 300MB (there is no size limit for playing videos using the link method)! Otherwise, the upload may fail! <strong>The files uploaded locally cannot be synchronized, and the synchronization switch will be forcibly turn off</strong>",
+        "description": "Tooltip for upload button"
+    },
+    "bgmove_tip": {
+        "message": "The background will follow the movement of the cursor to produce a parallax movement effect"
+    },
+    "sync_tip": {
+        "message": "This option itself will not participate in synchronization, you need to manually turn on this switch on all devices that need to be synchronized, <strong>This switch can't turn on when using local file mode.</strong>"
+    },
+    "selected_file": {
+        "message": "[Selected file]"
+    },
+    "uploading_file": {
+        "message": "[Uploading file]"
+    },
+    "uploaded_file": {
+        "message": "[Uploaded file]"
+    },
+    "upload_fail": {
+        "message": "[Upload failed, please check the file size]"
+    }
+}

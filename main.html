@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <script src="libvelui.js"></script>
+    <title></title>
+</head>
+
+<body>
+    <div class="bg">
+
+    </div>
+    <div class="launcher">
+        <div class="showbutton" data-openstate="close"><span class="showbuttonIcon"></span></div>
+        <div class="bm">
+            <div class="title"><span></span></div>
+            <div class="bmlist"></div>
+        </div>
+    </div>
+    <div class="settings" data-show="no">
+        <div class="title"><span></span><img src="close.svg" class="close"></div>
+        <div class="group gbars" data-title="">
+            <div class="inputbox"><span class="label ivURL"></span><input type="text" id="bgurl" data-type=""
+                    placeholder=""><span class="uploadButton" data-tip=""></span></div>
+            <div class="inputbox"><span class="label bgmoveStrength"></span>
+                <v-slider id="bgmoveStrength" min="20" max="120" step="20" default="20" tick></v-slider>
+            </div>
+            <div class="inputbox"><span class="label videovol"></span>
+                <v-slider id="videovol" min="0" max="100" step="1" default="20"></v-slider>
+            </div>
+            <div class="inputbox responseSetting"><span class="label response"></span>
+                <v-slider id="response" min="0" max="95" step="1" default="75"></v-slider>
+            </div>
+        </div>
+
+        <div class="group gswitchs" data-title="">
+            <div class="switchs">
+                <v-switch id="bgmove" value="yes"></v-switch><img src="info.svg" class="bgmove_tip" data-tip="">
+            </div>
+            <div class="switchs">
+                <v-switch id="videomute" value="yes"></v-switch>
+            </div>
+            <div class="switchs">
+                <v-switch id="sync" value="yes"></v-switch><img src="info.svg" class="sync_tip" data-tip="">
+            </div>
+            <div class="switchs">
+                <v-switch id="touch" value="yes"></v-switch>
+            </div>
+        </div>
+
+        <div class="group wallpapers" data-title="">
+            <div class="wallpapers_scoller">
+                <div class="wallpapers_area history">
+
+                </div>
+                <div class="wallpapers_area built-in">
+
+                </div>
+            </div>
+        </div>
+
+        <input type="file" name="" class="upload" id="" accept="image/*,video/*">
+        <div class="save"></div>
+        <div class="refresh"></div>
+    </div>
+    <div class="toptip"></div>
+    <script src="main.js"></script>
+    <div class="responseArea"></div>
+</body>
+
+</html>

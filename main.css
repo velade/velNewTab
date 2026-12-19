@@ -1,0 +1,513 @@
+html,
+body {
+    width: 100vw;
+    height: 100vh;
+    padding: 0;
+    margin: 0;
+    user-select: none;
+    overflow: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+/*滑块*/
+::-webkit-scrollbar-thumb:vertical {
+    background-color: #CECECE;
+    border-radius: 3px 0px 0px 3px;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+    background-color: #CECECE;
+    border-radius: 3px 3px 0px 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #888;
+}
+
+/*滑道*/
+::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+}
+
+.bg {
+    display: block;
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+}
+
+.bg img,
+.bg video {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.launcher {
+    display: block;
+    position: fixed;
+    width: 300px;
+    height: calc(100% - 40px);
+    top: 20px;
+    right: -295px;
+    background-color: rgba(253, 253, 253, 0.5);
+    backdrop-filter: blur(30px);
+    border-radius: 10px 0 0 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+    box-sizing: border-box;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.launcher .showbutton {
+    display: none;
+}
+
+.launcher.touch {
+    width: 340px;
+    padding-left: 40px;
+    transition: 300ms;
+}
+
+.launcher.touch .showbutton {
+    display: block;
+    position: absolute;
+    width: 40px;
+    height: 100%;
+    left: 0;
+    top: 0;
+}
+
+.launcher.touch .showbutton .showbuttonIcon {
+    display: block;
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    left: 0;
+    top: calc(50% - 40px);
+    background-color: rgba(0, 0, 0, .5);
+    clip-path: polygon(10px 50%, 30px 0px, 30px 40px);
+    transition: 300ms;
+    transition-delay: 300ms;
+}
+
+.launcher.touch .showbutton[data-openstate="open"] .showbuttonIcon {
+    transform: rotate(180deg);
+}
+
+.launcher.touch .bm {
+    width: calc(100% - 40px);
+    left: 40px;
+}
+
+.bm {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    transition: left 500ms;
+    box-sizing: border-box;
+}
+
+.bm .title {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 20px;
+    width: calc(100% - 40px);
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, .5);
+    font-size: 25px;
+}
+
+.bm .bmlist {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: calc(100% - 40px);
+    top: 40px;
+    left: 0;
+    overflow: auto;
+}
+
+.bm .bm_link,
+.bm_dir {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: calc(100% - 20px);
+    height: 30px;
+    line-height: 30px;
+    font-size: 16px;
+    border-radius: 15px;
+    transition: 200ms;
+    cursor: pointer;
+    margin: 10px auto;
+    box-sizing: border-box;
+    padding-left: 20px;
+    padding-right: 20px;
+    text-shadow: 1px 1px rgba(0, 0, 0, .5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: black;
+    text-decoration: none;
+}
+
+.bm .bm_link:hover,
+.bm .bm_dir:hover {
+    background-color: #DB4437;
+    color: white;
+    font-weight: bold;
+    padding-left: 10px;
+}
+
+.bm .bm_link img,
+.bm .bm_dir img {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+}
+
+.back {
+    display: block;
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    top: 5px;
+    left: -15px;
+}
+
+.settings {
+    display: block;
+    position: fixed;
+    width: 800px;
+    height: 630px;
+    background-color: rgba(253, 253, 253, 0.5);
+    backdrop-filter: blur(30px);
+    box-sizing: border-box;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+    padding: 10px;
+    border-radius: 10px;
+    top: 10%;
+    left: calc(50% - 400px);
+    transition: 400ms cubic-bezier(.5, .2, .5, 2);
+    z-index: 3;
+    transform: scale(0.85);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.settings[data-show=yes] {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.settings .title {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 40px;
+    line-height: 40px;
+    font-size: 25px;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, .5);
+}
+
+.settings .title img.close {
+    display: block;
+    position: absolute;
+    height: 20px;
+    height: 20px;
+    top: 10px;
+    right: 10px;
+    border-radius: 100%;
+    background-color: #DB4437;
+    object-fit: cover;
+}
+
+.settings .group {
+    display: block;
+    position: relative;
+    float: left;
+    width: calc(50% - 20px);
+    height: 210px;
+    margin: 10px 10px;
+    border: 1px solid rgba(0, 0, 0, .5);
+    border-radius: 10px;
+    box-sizing: border-box;
+    padding: 30px 10px 10px 10px;
+}
+
+.settings .group.wallpapers {
+    width: calc(100% - 20px);
+    height: 270px;
+}
+
+.settings .wallpapers_scoller {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+}
+
+.settings .wallpapers_area {
+    display: grid;
+    grid-column: 4;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 10px;
+    width: 100%;
+}
+
+.settings .wallpapers_area.history {
+    display: none;
+    border-bottom: 1px solid gray;
+}
+
+.settings .wallpapers_area .wallpaper {
+    position: relative;
+    width: calc(100% - 20px);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+    border: 4px solid white;
+    background-color: white;
+    overflow: hidden;
+    margin: 10px;
+    transition: border-color 300ms, background-color 300ms;
+    background-image: url(loading.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 40px 40px;
+}
+
+.settings .wallpapers_area .wallpaper .wallpaper-in {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.settings .wallpapers_area .wallpaper .history_del {
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 5px;
+    right: 5px;
+    background-image: url(close.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20px 20px;
+    filter: drop-shadow(0, 0, 2px, black);
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 200ms;
+}
+
+.settings .wallpapers_area .wallpaper:hover .history_del {
+    opacity: 1;
+}
+
+.settings .wallpapers_area .wallpaper[data-select=yes] {
+    border-color: #C62828;
+    background-color: #C62828;
+}
+
+.settings .group::before {
+    content: attr(data-title);
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    border-radius: 10px 0 10px 0;
+    border-right: 1px solid rgba(0, 0, 0, .5);
+    border-bottom: 1px solid rgba(0, 0, 0, .5);
+    padding: 0 10px;
+    background-color: rgba(253, 253, 253, .5);
+    font-size: 16px;
+}
+
+.settings .inputbox {
+    display: block;
+    width: 300px;
+    height: 30px;
+    line-height: 30px;
+    margin: 10px auto;
+    border-radius: 15px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, .5);
+    overflow: hidden;
+    transition: 300ms;
+    background-color: rgba(253, 253, 253, 0.5);
+}
+
+.settings .inputbox:focus-within {
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+}
+
+.settings .inputbox .label {
+    display: block;
+    float: left;
+    width: 100px;
+    height: 100%;
+    background-color: #0F9D58;
+    box-sizing: border-box;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+}
+
+.settings .inputbox input {
+    display: block;
+    float: left;
+    width: 170px;
+    height: 100%;
+    line-height: 30px;
+    padding: 0 5px;
+    margin: 0;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.settings .inputbox .uploadButton {
+    display: block;
+    float: left;
+    width: 30px;
+    height: 100%;
+    background-image: url(upload.svg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: 16px 16px;
+    background-color: white;
+}
+
+.settings .inputbox v-slider {
+    display: block;
+    float: left;
+    width: 180px;
+    margin-left: 10px;
+    margin-top: 7px;
+}
+
+.settings .upload {
+    visibility: hidden;
+}
+
+.settings .inputbox input:focus {
+    outline: none;
+    border: none;
+}
+
+.settings .switchs {
+    display: block;
+    position: relative;
+    width: 300px;
+    height: 30px;
+    line-height: 30px;
+    margin: 10px auto;
+}
+
+.settings .switchs img {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-left: 5px;
+}
+
+.settings .save,
+.settings .refresh {
+    display: block;
+    position: absolute;
+    width: 100px;
+    height: 30px;
+    left: calc(67% - 50px);
+    bottom: 20px;
+    line-height: 30px;
+    background-color: #4285F4;
+    border-radius: 15px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, .5);
+    text-align: center;
+    color: white;
+    cursor: pointer;
+    transition: 200ms;
+}
+
+.settings .refresh {
+    background-color: #4285F4;
+    left: calc(33% - 50px);
+}
+
+.settings .save:hover,
+.settings .refresh:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+}
+
+.settings .save:active,
+.settings .refresh:active {
+    filter: brightness(0.8);
+    box-shadow: 0 0 2px rgba(0, 0, 0, .5);
+}
+
+.toptip {
+    display: block;
+    position: absolute;
+    max-width: 200px;
+    background-color: rgba(55, 71, 79, 0.5);
+    backdrop-filter: blur(30px);
+    color: #FDFDFD;
+    z-index: 999;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+    transition: opacity 200ms;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.responseArea {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 310px;
+    background-color: #f4424277;
+    border: 1px solid #f44242;
+    border-radius: 10px;
+    width: 100px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+    transition-delay: 0.3s;
+}
